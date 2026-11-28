@@ -124,7 +124,7 @@ minios is written for **one** device, but most of it isn't tied to that device. 
 | Device | Status |
 |---|---|
 | **Kindle 5th gen** (2012, black, serial `9023…`) | ✅ **Supported.** This is the one it was built and tested on. |
-| **Kindle 4** (2011, silver, no keyboard) | 🟡 **Probably, but untested.** Same family and hardware generation. The disk-layout check in [INSTALL step 4.4](INSTALL.md#4-install-wsl-and-make-the-full-backup) will tell you if yours differs, and key codes may need a tweak in `config.h`. |
+| **Kindle 4** (2011, silver, no keyboard) | ✅ **Works on one unit** (serial `B00E…`, firmware 4.1.3): same disk layout and key codes. Run the disk-layout check in [INSTALL step 4.4](INSTALL.md#4-install-wsl-and-make-the-full-backup) on yours anyway. See [NOTES.md](NOTES.md#kindle-4-nt-2011-silver-report). |
 | **Kindle Touch, Paperwhite, Oasis and later** | ❌ **No.** They're touchscreen-only with no page keys, and run newer firmware (5.x) with their own display driver setup and disk layout. A port would need new input, display and install code. |
 | **Kindle Keyboard (K3) and older** | ❌ **No.** Different chip, display controller and disk layout. |
 | **Kobo, PocketBook and other e-readers** | ❌ **Not as-is.** The reading, library and game code could be reused, but the display, keys, USB and installer all have to be written for that device. |

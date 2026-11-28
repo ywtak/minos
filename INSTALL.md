@@ -16,7 +16,7 @@ This guide starts from a **stock Kindle that has never been jailbroken** and end
 
 On the Kindle: **Home → Menu → Settings → Menu → Device Info**.
 
-- **Serial number** should start with `9023` (Kindle 5th gen, black, 2012), the model minios was tested on. The older silver Kindle 4 is closely related but untested; the layout check in step 4.4 tells you if yours differs.
+- **Serial number** should start with `9023` (Kindle 5th gen, black, 2012), the model minios was tested on. The older silver Kindle 4 (serial `B00E…`) has been reported working on one unit (firmware 4.1.3); the layout check in step 4.4 still tells you if yours differs.
 - **Firmware version** must be **4.1.x** (minios was developed on 4.1.4). If it says 4.0.x, update to 4.1.4 first, using Amazon's "Kindle (5th Generation) Software Update".
 
 Write the serial number down. You may need it for the root password in step 3.

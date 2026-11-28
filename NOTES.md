@@ -46,7 +46,7 @@ Confirm with `./minios keys` over SSH on stock firmware (or create `.minios/keys
 | Page forward | 191 | DOC (MobileRead) |
 | Page back | 193 | DOC (MobileRead) |
 | Home / Back / Menu | 102 / 158 / 139 | DOC |
-| Power | 116 | DOC |
+| Power | not an evdev key: the kernel sends the uevent `online@/devices/virtual/misc/yoshibutton` for each press (stock powerd reads it from the same netlink socket). `input.c` listens for it (`POWER_UEVENT` in config.h) and returns `K_POWER` 116 | VERIFIED on a Kindle 4 NT (fw 4.1.3) |
 
 ## USB and power
 | Fact | Value | Status |
@@ -60,6 +60,18 @@ Confirm with `./minios keys` over SSH on stock firmware (or create `.minios/keys
 | CPU idle clocking | rc.local sets cpufreq `ondemand` and `mxc_dvfs_core.0/enable` if present | DOC: TBD |
 | User storage size | 1.45 GB FAT32, label `Kindle` | VERIFIED (Windows) |
 | USBNetwork hack addresses | Kindle 192.168.15.244, PC 192.168.15.201 | DOC (hack default; check its config) |
+
+## Kindle 4 NT (2011, silver) report
+Seen on one unit: serial prefix `B00E`, USB `1949:0004`, fw 4.1.3, kernel 2.6.31-rt11-lab126.
+
+| Fact | Value |
+|---|---|
+| eMMC layout | identical to `layout.env`: uImage at 266240 and 14946304, `mmcblk0p1` = 358400 KiB, `mmcblk0p2` = 65536 KiB, user storage 1.45 GB FAT32 |
+| Input devices | `tequila-keypad` (102 104 109 139 158 191 193, and 29 = Keyboard key), `fiveway` (103 105 106 108 194), `volume` (114 115) |
+| Keys | every `K_*` code in config.h confirmed with `minios keys`; right side: 191 next / 109 back, left side: 104 next / 193 back |
+| Power key | uevent only, see Keys above |
+| Built and installed | `make release` on macOS (Apple Silicon) with zig 0.13 for macOS and Homebrew `genext2fs` + `e2fsprogs`; `flash.sh install` over USBNetwork |
+| After install | library, EPUB reader, page keys, screensaver + suspend and wake with Power, power off and on, games: all work (user report) |
 
 ## Recovery
 | Fact | Value | Status |
@@ -83,3 +95,4 @@ Confirm with `./minios keys` over SSH on stock firmware (or create `.minios/keys
 ## Log
 - 2026-10-22: project created. No device facts verified yet; every value above is DOC or TBD.
 - 2026-10-22: unit identified over USB (serial 9023…, fw 4.1.4). Kernel 2.6.31-rt11-lab126 (uImage 3.76 MB) and u-boot (64 KB) build from the 4.1.4 source.
+- 2026-11-28: Kindle 4 NT (silver, fw 4.1.3) report: same layout and key codes; the power key comes as a `yoshibutton` uevent, now read by input.c. minios installed and working on that unit.

@@ -114,6 +114,11 @@
 #define K_BACK              158
 #define K_MENU              139
 #define K_POWER             116
+/* The power button is not an evdev key on these Kindles: the kernel sends a
+ * uevent "online@/devices/virtual/misc/yoshibutton" for each press (verified on
+ * a Kindle 4 NT, fw 4.1.3; stock powerd reads it the same way). input.c turns
+ * it into K_POWER. */
+#define POWER_UEVENT        "online@/devices/virtual/misc/yoshibutton"
 
 /* paths */
 #ifdef HOST
